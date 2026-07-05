@@ -13,11 +13,6 @@ abstract class AuthRemoteDataSource {
     required String password,
   });
 
-  Future<void> updateProfile({
-  required String fullName,
-  required String email,
-});
-
   Future<void> logout();
 
   Session? getCurrentSession();
@@ -66,19 +61,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
 
-
-@override
-Future<void> updateProfile({
-  required String fullName,
-  required String email,
-  }) async {
-  await supabase.auth.updateUser(
-    UserAttributes(
-      email: email,
-      data: {'full_name': fullName},
-    ),
-  );
-}
 
   @override
   Future<void> logout() async {

@@ -358,6 +358,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cart cleared'**
   String get clearCart;
+
+  /// No description provided for @searchHint.
+  String get searchHint;
+
+  /// No description provided for @allCategoriesLabel.
+  String get allCategoriesLabel;
+
+  /// No description provided for @noProductsFound.
+  String get noProductsFound;
+
+  /// No description provided for @checkConnection.
+  String get checkConnection;
+
+  /// No description provided for @productDetailTitle.
+  String get productDetailTitle;
+
+  /// No description provided for @categoryLabel.
+  String get categoryLabel;
+
+  /// No description provided for @addedToCartSnackbar.
+  String get addedToCartSnackbar;
+
+  /// No description provided for @total.
+  String get total;
+
+  /// No description provided for @proceedToCheckout.
+  String get proceedToCheckout;
+
+  /// No description provided for @orderSummary.
+  String get orderSummary;
+
+  /// No description provided for @placeOrder.
+  String get placeOrder;
+
+  /// No description provided for @qtyLabel.
+  String get qtyLabel;
+
+  /// No description provided for @orderHashPrefix.
+  String get orderHashPrefix;
+
+  /// No description provided for @dateLabel.
+  String get dateLabel;
+
+  /// No description provided for @itemsLabel.
+  String get itemsLabel;
+
+  /// No description provided for @productsIn.
+  String get productsIn;
+
+  /// No description provided for @noAccountSignUp.
+  String get noAccountSignUp;
+
+  /// No description provided for @haveAccountLogin.
+  String get haveAccountLogin;
+
+  /// No description provided for @emailRequired.
+  String get emailRequired;
+
+  /// No description provided for @fullNameRequired.
+  String get fullNameRequired;
+
+  /// No description provided for @phoneNumberRequired.
+  String get phoneNumberRequired;
+
+  /// No description provided for @validEmailRequired.
+  String get validEmailRequired;
+
+  /// No description provided for @profileUpdated.
+  String get profileUpdated;
+
+  /// No description provided for @saveChanges.
+  String get saveChanges;
+
+  /// No description provided for @signupSuccessLoginPrompt.
+  String get signupSuccessLoginPrompt;
+
+  /// No description provided for @orderNotifications.
+  String get orderNotifications;
+
+  /// No description provided for @orderNotificationsDesc.
+  String get orderNotificationsDesc;
+
+  /// No description provided for @notAvailable.
+  String get notAvailable;
+
+  /// No description provided for @emailCannotBeChanged.
+  String get emailCannotBeChanged;
+
+  /// No description provided for @noChangesToSave.
+  String get noChangesToSave;
+
+  /// No description provided for @profileLoadFailed.
+  String get profileLoadFailed;
+
+  /// No description provided for @phoneNumberOptionalHint.
+  String get phoneNumberOptionalHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

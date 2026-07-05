@@ -139,4 +139,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearCart => 'Cart cleared';
+
+  @override
+  String get searchHint => 'Search products...';
+
+  @override
+  String get allCategoriesLabel => 'All';
+
+  @override
+  String get noProductsFound => 'No products found';
+
+  @override
+  String get checkConnection => 'Please check your connection and try again';
+
+  @override
+  String get productDetailTitle => 'Product Detail';
+
+  @override
+  String get categoryLabel => 'Category';
+
+  @override
+  String get addedToCartSnackbar => 'Added to cart! 🛒';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get proceedToCheckout => 'Proceed to Checkout';
+
+  @override
+  String get orderSummary => 'Order Summary';
+
+  @override
+  String get placeOrder => 'Place Order';
+
+  @override
+  String get qtyLabel => 'Qty';
+
+  @override
+  String get orderHashPrefix => 'Order #';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get itemsLabel => 'Items';
+
+  @override
+  String get productsIn => 'Products in';
+
+  @override
+  String get noAccountSignUp => "Don't have an account? Sign Up";
+
+  @override
+  String get haveAccountLogin => 'Already have an account? Login';
+
+  @override
+  String get emailRequired => 'Email is required';
+
+  @override
+  String get fullNameRequired => 'Full name is required';
+
+  @override
+  String get phoneNumberRequired => 'Phone number is required';
+
+  @override
+  String get validEmailRequired => 'Valid email is required';
+
+  @override
+  String get profileUpdated => 'Profile updated!';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get signupSuccessLoginPrompt => 'Signup successful! Please login.';
+
+  @override
+  String get orderNotifications => 'Order notifications';
+
+  @override
+  String get orderNotificationsDesc =>
+      'Get notified when an order is placed successfully';
+
+  @override
+  String get notAvailable => 'N/A';
+
+  @override
+  String get emailCannotBeChanged => 'Email cannot be changed from this screen';
+
+  @override
+  String get noChangesToSave => 'No changes to save';
+
+  @override
+  String get profileLoadFailed => 'Unable to load your profile';
+
+  @override
+  String get phoneNumberOptionalHint => 'Optional';
 }

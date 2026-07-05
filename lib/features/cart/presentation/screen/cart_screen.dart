@@ -6,22 +6,24 @@ import 'package:ecomerceapp/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:ecomerceapp/features/cart/presentation/bloc/cart_event.dart';
 import 'package:ecomerceapp/features/cart/presentation/bloc/cart_state.dart';
 import 'package:ecomerceapp/router/route_names.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<CartBloc>()..add(LoadCartRequested()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Cart')),
+        appBar: AppBar(title: Text(l10n.cart)),
         body: BlocBuilder<CartBloc, CartState>(
           builder: (context, state) {
             if (state is CartLoading) {
               return const Center(child: CircularProgressIndicator());
             } else if (state is CartEmpty) {
-              return const Center(child: Text('Your cart is empty'));
+              return Center(child: Text(l10n.emptyCart));
             } else if (state is CartLoaded) {
               return Column(
                 children: [
@@ -44,6 +46,7 @@ class CartScreen extends StatelessWidget {
                             children: [
                               IconButton(
                                 icon: const Icon(Icons.remove),
+                                tooltip: l10n.remove,
                                 onPressed: () {
                                   if (item.quantity > 1) {
                                     context.read<CartBloc>().add(
@@ -86,9 +89,9 @@ class CartScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Text(
-                              'Total:',
-                              style: TextStyle(
+                            Text(
+                              '${l10n.total}:',
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -106,7 +109,7 @@ class CartScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         ElevatedButton(
                           onPressed: () => context.go(RouteNames.checkout),
-                          child: const Text('Proceed to Checkout'),
+                          child: Text(l10n.proceedToCheckout),
                         ),
                       ],
                     ),

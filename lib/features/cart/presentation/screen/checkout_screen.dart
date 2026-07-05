@@ -11,29 +11,31 @@ import 'package:ecomerceapp/features/orders/presentation/bloc/orders_event.dart'
 import 'package:ecomerceapp/features/orders/presentation/bloc/orders_state.dart';
 import 'package:ecomerceapp/core/utils/notification_service.dart';
 import 'package:ecomerceapp/router/route_names.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class CheckoutScreen extends StatelessWidget {
   const CheckoutScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<OrdersBloc>(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Checkout')),
+        appBar: AppBar(title: Text(l10n.checkout)),
         body: BlocConsumer<OrdersBloc, OrdersState>(
           listener: (context, state) async {
             if (state is OrderCreated) {
               // Clear cart
               context.read<CartBloc>().add(ClearCartRequested());
-              // Show notification
+              // Show notification with the actual order's id and total
               await sl<NotificationService>().showOrderSuccessNotification(
-                orderId: DateTime.now().millisecondsSinceEpoch.toString(),
-                totalAmount: 0,
+                orderId: state.order.orderId,
+                totalAmount: state.order.totalAmount,
               );
               // Navigate to orders
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Order placed successfully! 🎉')),
+                SnackBar(content: Text('${l10n.orderSuccess} 🎉')),
               );
               context.go(RouteNames.orders);
             } else if (state is OrdersError) {
@@ -52,9 +54,9 @@ class CheckoutScreen extends StatelessWidget {
                         child: ListView(
                           padding: const EdgeInsets.all(16),
                           children: [
-                            const Text(
-                              'Order Summary',
-                              style: TextStyle(
+                            Text(
+                              l10n.orderSummary,
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -69,7 +71,7 @@ class CheckoutScreen extends StatelessWidget {
                                   fit: BoxFit.cover,
                                 ),
                                 title: Text(item.productName),
-                                subtitle: Text('Qty: ${item.quantity}'),
+                                subtitle: Text('${l10n.qtyLabel}: ${item.quantity}'),
                                 trailing: Text(
                                   '\$${item.totalPrice.toStringAsFixed(2)}',
                                 ),
@@ -79,9 +81,9 @@ class CheckoutScreen extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
-                                  'Total:',
-                                  style: TextStyle(
+                                Text(
+                                  '${l10n.total}:',
+                                  style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -126,13 +128,13 @@ class CheckoutScreen extends StatelessWidget {
                                         CreateOrderRequested(order),
                                       );
                                 },
-                                child: const Text('Place Order'),
+                                child: Text(l10n.placeOrder),
                               ),
                       ),
                     ],
                   );
                 } else if (cartState is CartEmpty) {
-                  return const Center(child: Text('Your cart is empty!'));
+                  return Center(child: Text(l10n.emptyCart));
                 }
                 return const Center(child: CircularProgressIndicator());
               },

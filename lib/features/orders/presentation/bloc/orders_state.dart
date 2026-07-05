@@ -20,7 +20,12 @@ class OrdersLoaded extends OrdersState {
 
 class OrdersEmpty extends OrdersState {}
 
-class OrderCreated extends OrdersState {}
+class OrderCreated extends OrdersState {
+  final OrderEntity order;
+  const OrderCreated(this.order);
+  @override
+  List<Object?> get props => [order];
+}
 
 class OrdersError extends OrdersState {
   final String message;

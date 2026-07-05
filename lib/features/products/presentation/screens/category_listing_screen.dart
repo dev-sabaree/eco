@@ -6,6 +6,7 @@ import 'package:ecomerceapp/features/products/presentation/bloc/categories/categ
 import 'package:ecomerceapp/features/products/presentation/bloc/categories/categories_state.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ecomerceapp/router/route_names.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 
 class CategoryListingScreen extends StatelessWidget {
@@ -13,10 +14,11 @@ class CategoryListingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<CategoriesBloc>()..add(FetchCategoriesRequested()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Category Listing')),
+        appBar: AppBar(title: Text(l10n.categories)),
         body: BlocBuilder<CategoriesBloc, CategoriesState>(
           builder: (context, state) {
             if (state is CategoriesLoading) {

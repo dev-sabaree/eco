@@ -6,6 +6,7 @@ import 'package:ecomerceapp/router/route_names.dart';
 import'package:ecomerceapp/features/products/presentation/bloc/products/products_bloc.dart';
 import'package:ecomerceapp/features/products/presentation/bloc/products/products_event.dart';
 import'package:ecomerceapp/features/products/presentation/bloc/products/products_state.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class CategoryProductScreen extends StatelessWidget{
   
@@ -15,10 +16,11 @@ class CategoryProductScreen extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<ProductsBloc>()..add(FetchProductsByCategoryRequested(category)),
       child: Scaffold(
-        appBar: AppBar(title: Text('Products in $category')),
+        appBar: AppBar(title: Text('${l10n.productsIn} $category')),
         body: BlocBuilder<ProductsBloc, ProductsState>(
           builder: (context, state) {
             if (state is ProductsLoading) {

@@ -27,3 +27,11 @@ class UnknownException implements Exception {
 
   UnknownException(this.message);
 }
+
+/// Thrown when user-provided input fails local validation rules
+/// before any network/repository call is made.
+class ValidationException implements Exception {
+  final String message;
+
+  ValidationException(this.message);
+}

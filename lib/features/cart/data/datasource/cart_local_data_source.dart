@@ -1,6 +1,6 @@
 import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
 import 'package:ecomerceapp/core/constants/app_constants.dart';
+import 'package:ecomerceapp/core/database/database_helper.dart';
 import 'package:ecomerceapp/features/cart/data/models/cart_item_model.dart';
 
 abstract class CartLocalDataSource {
@@ -14,34 +14,7 @@ abstract class CartLocalDataSource {
 }
 
 class CartLocalDataSourceImpl implements CartLocalDataSource {
-  static Database? _database;
-
-  Future<Database> get database async {
-    if (_database != null) return _database!;
-    _database = await _initDatabase();
-    return _database!;
-  }
-
-  Future<Database> _initDatabase() async {
-    final dbPath = await getDatabasesPath();
-    final path = join(dbPath, AppConstants.dbName);
-
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE ${AppConstants.cartTable} (
-            productId INTEGER PRIMARY KEY,
-            productName TEXT,
-            price REAL,
-            quantity INTEGER,
-            productImage TEXT
-          )
-        ''');
-      },
-    );
-  }
+  Future<Database> get database => DatabaseHelper.database;
 
 
   @override

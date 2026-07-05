@@ -4,22 +4,24 @@ import 'package:ecomerceapp/dependency_injection/injection.dart';
 import 'package:ecomerceapp/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:ecomerceapp/features/orders/presentation/bloc/orders_event.dart';
 import 'package:ecomerceapp/features/orders/presentation/bloc/orders_state.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<OrdersBloc>()..add(LoadOrdersRequested()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Orders')),
+        appBar: AppBar(title: Text(l10n.orders)),
         body: BlocBuilder<OrdersBloc, OrdersState>(
           builder: (context, state) {
             if (state is OrdersLoading) {
               return const Center(child: CircularProgressIndicator());
             } else if (state is OrdersEmpty) {
-              return const Center(child: Text('No orders yet!'));
+              return Center(child: Text(l10n.emptyOrders));
             } else if (state is OrdersLoaded) {
               return ListView.builder(
                 itemCount: state.orders.length,
@@ -39,7 +41,7 @@ class OrdersScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Order #${order.orderId.substring(order.orderId.length - 6)}',
+                                '${l10n.orderHashPrefix}${order.orderId.substring(order.orderId.length - 6)}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
@@ -67,17 +69,17 @@ class OrdersScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Date: ${order.orderDate.substring(0, 10)}',
+                            '${l10n.dateLabel}: ${order.orderDate.substring(0, 10)}',
                             style: const TextStyle(color: Colors.grey),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Items: ${order.products.length}',
+                            '${l10n.itemsLabel}: ${order.products.length}',
                             style: const TextStyle(color: Colors.grey),
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Total: \$${order.totalAmount.toStringAsFixed(2)}',
+                            '${l10n.total}: \$${order.totalAmount.toStringAsFixed(2)}',
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,

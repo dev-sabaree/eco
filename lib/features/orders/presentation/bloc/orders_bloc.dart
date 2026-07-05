@@ -39,7 +39,7 @@ class OrdersBloc extends Bloc<OrdersEvent, OrdersState> {
   ) async {
     try {
       await createOrderUsecase(event.order);
-      emit(OrderCreated());
+      emit(OrderCreated(event.order));
     } catch (e) {
       emit(OrdersError(e.toString()));
     }

@@ -6,6 +6,7 @@ import 'package:ecomerceapp/features/auth/presentation/bloc/signup/signup_bloc.d
 import 'package:ecomerceapp/features/auth/presentation/bloc/signup/signup_event.dart';
 import 'package:ecomerceapp/features/auth/presentation/bloc/signup/signup_state.dart';
 import 'package:ecomerceapp/router/route_names.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -34,15 +35,16 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => sl<SignupBloc>(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Sign Up')),
+        appBar: AppBar(title: Text(l10n.signup)),
         body: BlocConsumer<SignupBloc, SignupState>(
           listener: (context, state) {
             if (state is SignupSuccess) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Signup successful! Please login.')),
+                SnackBar(content: Text(l10n.signupSuccessLoginPrompt)),
               );
               context.go(RouteNames.login);
             } else if (state is SignupFailure) {
@@ -60,10 +62,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   children: [
                     TextFormField(
                       controller: _fullNameController,
-                      decoration: const InputDecoration(labelText: 'Full Name'),
+                      decoration: InputDecoration(labelText: l10n.fullName),
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Full name is required';
+                          return l10n.fullNameRequired;
                         }
                         return null;
                       },
@@ -71,11 +73,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _phoneController,
-                      decoration: const InputDecoration(labelText: 'Phone Number'),
+                      decoration: InputDecoration(labelText: l10n.phoneNumber),
                       keyboardType: TextInputType.phone,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Phone number is required';
+                          return l10n.phoneNumberRequired;
                         }
                         return null;
                       },
@@ -83,10 +85,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _emailController,
-                      decoration: const InputDecoration(labelText: 'Email'),
+                      decoration: InputDecoration(labelText: l10n.email),
                       validator: (value) {
                         if (value == null || !value.contains('@')) {
-                          return 'Valid email is required';
+                          return l10n.validEmailRequired;
                         }
                         return null;
                       },
@@ -94,11 +96,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _passwordController,
-                      decoration: const InputDecoration(labelText: 'Password'),
+                      decoration: InputDecoration(labelText: l10n.password),
                       obscureText: true,
                       validator: (value) {
                         if (value == null || value.length < 6) {
-                          return 'Password must be at least 6 characters';
+                          return l10n.errorInvalidPassword;
                         }
                         return null;
                       },
@@ -106,11 +108,12 @@ class _SignupScreenState extends State<SignupScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _confirmPasswordController,
-                      decoration: const InputDecoration(labelText: 'Confirm Password'),
+                      decoration:
+                          InputDecoration(labelText: l10n.confirmPassword),
                       obscureText: true,
                       validator: (value) {
                         if (value != _passwordController.text) {
-                          return 'Passwords do not match';
+                          return l10n.errorPasswordMismatch;
                         }
                         return null;
                       },
@@ -123,19 +126,21 @@ class _SignupScreenState extends State<SignupScreen> {
                               if (_formKey.currentState!.validate()) {
                                 context.read<SignupBloc>().add(
                                       SignUpRequested(
-                                        fullName: _fullNameController.text.trim(),
-                                        phoneNumber: _phoneController.text.trim(),
+                                        fullName:
+                                            _fullNameController.text.trim(),
+                                        phoneNumber:
+                                            _phoneController.text.trim(),
                                         email: _emailController.text.trim(),
                                         password: _passwordController.text,
                                       ),
                                     );
                               }
                             },
-                            child: const Text('Sign Up'),
+                            child: Text(l10n.signup),
                           ),
                     TextButton(
                       onPressed: () => context.go(RouteNames.login),
-                      child: const Text('Already have an account? Login'),
+                      child: Text(l10n.haveAccountLogin),
                     ),
                   ],
                 ),

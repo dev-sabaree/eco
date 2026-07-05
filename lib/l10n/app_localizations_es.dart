@@ -139,4 +139,103 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get clearCart => 'Carrito vaciado';
+
+  @override
+  String get searchHint => 'Buscar productos...';
+
+  @override
+  String get allCategoriesLabel => 'Todas';
+
+  @override
+  String get noProductsFound => 'No se encontraron productos';
+
+  @override
+  String get checkConnection =>
+      'Por favor, comprueba tu conexión e inténtalo de nuevo';
+
+  @override
+  String get productDetailTitle => 'Detalle del producto';
+
+  @override
+  String get categoryLabel => 'Categoría';
+
+  @override
+  String get addedToCartSnackbar => '¡Añadido al carrito! 🛒';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get proceedToCheckout => 'Proceder al pago';
+
+  @override
+  String get orderSummary => 'Resumen del pedido';
+
+  @override
+  String get placeOrder => 'Realizar pedido';
+
+  @override
+  String get qtyLabel => 'Cant.';
+
+  @override
+  String get orderHashPrefix => 'Pedido #';
+
+  @override
+  String get dateLabel => 'Fecha';
+
+  @override
+  String get itemsLabel => 'Artículos';
+
+  @override
+  String get productsIn => 'Productos en';
+
+  @override
+  String get noAccountSignUp => '¿No tienes una cuenta? Regístrate';
+
+  @override
+  String get haveAccountLogin => '¿Ya tienes una cuenta? Inicia sesión';
+
+  @override
+  String get emailRequired => 'El correo electrónico es obligatorio';
+
+  @override
+  String get fullNameRequired => 'El nombre completo es obligatorio';
+
+  @override
+  String get phoneNumberRequired => 'El número de teléfono es obligatorio';
+
+  @override
+  String get validEmailRequired => 'Se requiere un correo electrónico válido';
+
+  @override
+  String get profileUpdated => '¡Perfil actualizado!';
+
+  @override
+  String get saveChanges => 'Guardar cambios';
+
+  @override
+  String get signupSuccessLoginPrompt =>
+      '¡Registro exitoso! Por favor, inicia sesión.';
+
+  @override
+  String get orderNotifications => 'Notificaciones de pedidos';
+
+  @override
+  String get orderNotificationsDesc =>
+      'Recibe una notificación cuando se realice un pedido correctamente';
+
+  @override
+  String get notAvailable => 'N/D';
+
+  @override
+  String get emailCannotBeChanged => 'El correo no se puede cambiar desde esta pantalla';
+
+  @override
+  String get noChangesToSave => 'No hay cambios para guardar';
+
+  @override
+  String get profileLoadFailed => 'No se pudo cargar tu perfil';
+
+  @override
+  String get phoneNumberOptionalHint => 'Opcional';
 }

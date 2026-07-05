@@ -18,7 +18,13 @@ import 'package:ecomerceapp/features/auth/domain/usecases/get_current_user_useca
 import 'package:ecomerceapp/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ecomerceapp/features/auth/presentation/bloc/login/login_bloc.dart';
 import 'package:ecomerceapp/features/auth/presentation/bloc/signup/signup_bloc.dart';
-import 'package:ecomerceapp/features/auth/domain/usecases/update_profile_usecase.dart';
+
+import 'package:ecomerceapp/features/profile/data/datasources/profile_remote_datasource.dart';
+import 'package:ecomerceapp/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:ecomerceapp/features/profile/domain/repositories/profile_repository.dart';
+import 'package:ecomerceapp/features/profile/domain/usecases/get_profile_usecase.dart';
+import 'package:ecomerceapp/features/profile/domain/usecases/update_profile_usecase.dart';
+import 'package:ecomerceapp/features/profile/presentation/bloc/profile_bloc.dart';
 
 
 import 'package:ecomerceapp/features/products/data/datasource/product_remote_datasource.dart';
@@ -77,7 +83,6 @@ Future<void> configureDependencies() async {
   sl.registerLazySingleton(() => LogoutUsecase(sl<AuthRepository>()));
   sl.registerLazySingleton(() => IsLoggedInUsecase(sl<AuthRepository>()));
   sl.registerLazySingleton(() => GetCurrentUserUsecase(sl<AuthRepository>()));
-  sl.registerLazySingleton(() => UpdateProfileUsecase(sl<AuthRepository>()));
 
 
   //Authblocs
@@ -92,6 +97,24 @@ Future<void> configureDependencies() async {
       logoutUseCase: sl<LogoutUsecase>(),
       isLoggedInUseCase: sl<IsLoggedInUsecase>(),
       getCurrentUserUseCase: sl<GetCurrentUserUsecase>(),
+    ),
+  );
+
+  //Profile (kept separate from AuthRepository/AuthBloc on purpose:
+  //authentication and profile management are different concerns)
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+    () => ProfileRemoteDataSourceImpl(sl<SupabaseClient>()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl<ProfileRemoteDataSource>()),
+  );
+  sl.registerLazySingleton(() => GetProfileUsecase(sl<ProfileRepository>()));
+  sl.registerLazySingleton(() => UpdateProfileUsecase(sl<ProfileRepository>()));
+
+  sl.registerFactory<ProfileBloc>(
+    () => ProfileBloc(
+      getProfileUsecase: sl<GetProfileUsecase>(),
+      updateProfileUsecase: sl<UpdateProfileUsecase>(),
     ),
   );
 
@@ -162,7 +185,9 @@ Future<void> configureDependencies() async {
   
 
   //notification , localization & theme services
-  sl.registerLazySingleton<NotificationService>(() => NotificationService());
+  sl.registerLazySingleton<NotificationService>(
+    () => NotificationService(sl<SharedPreferences>()),
+  );
 
   sl.registerLazySingleton<LocalizationService>(
     () => LocalizationService(sl<SharedPreferences>()),

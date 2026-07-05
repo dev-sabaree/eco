@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ecomerceapp/l10n/app_localizations.dart';
 
 class MainScreen extends StatefulWidget {
   final Widget child;
@@ -22,6 +23,7 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: widget.child,
       bottomNavigationBar: BottomNavigationBar(
@@ -31,26 +33,26 @@ class _MainScreenState extends State<MainScreen> {
           context.go(_routes[index]);
         },
         type: BottomNavigationBarType.fixed,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home),
+            label: l10n.store,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.category),
-            label: 'Categories',
+            icon: const Icon(Icons.category),
+            label: l10n.categories,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
-            label: 'Cart',
+            icon: const Icon(Icons.shopping_cart),
+            label: l10n.cart,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.receipt),
-            label: 'Orders',
+            icon: const Icon(Icons.receipt),
+            label: l10n.orders,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Account',
+            icon: const Icon(Icons.person),
+            label: l10n.account,
           ),
         ],
       ),

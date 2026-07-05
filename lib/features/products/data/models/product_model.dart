@@ -27,8 +27,11 @@ class ProductModel extends ProductEntity {
     stock: json['stock'] as int? ?? 0, 
     category: json['category'] as String? ?? '',  
     thumbnail: json['thumbnail'] as String? ?? '', 
-    images:  (json['images']as List<dynamic>?)
-    !.map((e)=> e.toString()).toList()
+    images: (json['images'] as List<dynamic>?)
+            ?.map((e) => e.toString())
+            .where((e) => e.isNotEmpty)
+            .toList() ??
+        const []
     );
   }
 

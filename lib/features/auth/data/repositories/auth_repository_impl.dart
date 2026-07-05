@@ -35,17 +35,6 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> updateProfile({
-  required String fullName,
-  required String email,
-  }) async {
-    await remoteDataSource.updateProfile(
-    fullName: fullName,
-    email: email,
-    );
-  }
-
-  @override
   Future<void> logout() async {
     await remoteDataSource.logout();
   }

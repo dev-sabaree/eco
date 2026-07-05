@@ -1,4 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for Dio/Supabase network calls in release builds.
+         The Flutter template only adds this to debug/profile manifests,
+         so release builds (and the submitted APK) would otherwise have
+         no internet access at all. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Required on Android 13+ (API 33) for local notifications to be
+         shown at all; flutter_local_notifications also requests this at
+         runtime, but the manifest entry is required regardless. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
     <application
         android:label="ecommerce_app"
         android:name="${applicationName}"
